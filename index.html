@@ -169,7 +169,6 @@ function build(id, items) {
     frame.appendChild(ph);
     var img = new Image();
     img.alt = it[1] + ". " + it[2];
-    img.loading = "lazy";
     img.onload = function () { ph.style.display = "none"; frame.appendChild(img); };
     img.src = "photos/" + it[0];
     var cap = document.createElement("figcaption");
