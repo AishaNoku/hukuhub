@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HukuHub Poultry Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a plain field-notes page. Big numbers up top, then two photo strips
+   (broilers by week, layers by activity), then what the enterprise does and records. */
+:root {
+  --paper: #f3f6ef;
+  --card: #ffffff;
+  --ink: #15261b;
+  --muted: #55655a;
+  --leaf: #2c6a3e;
+  --yolk: #e3a312;
+  --rule: #d3dccd;
+  --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #101a14; --card: #17261c; --ink: #eaf1e6; --muted: #a2b3a6;
+    --leaf: #7cc58f; --yolk: #f0b92e; --rule: #2a3d2f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #101a14; --card: #17261c; --ink: #eaf1e6; --muted: #a2b3a6;
+  --leaf: #7cc58f; --yolk: #f0b92e; --rule: #2a3d2f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+a { color: var(--leaf); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { padding: 40px 0 28px; border-bottom: 1px solid var(--rule); }
+.mark { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .02em; color: var(--leaf); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin: 10px 0 14px; max-width: 18ch; text-wrap: balance; }
+.lead { font-size: 19px; color: var(--muted); max-width: 60ch; margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+.stats li { background: var(--card); border: 1px solid var(--rule); border-left: 5px solid var(--yolk); padding: 12px 18px; min-width: 150px; }
+.stats b { display: block; font-family: var(--display); font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: 15px; }
+section { padding: 36px 0 8px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 16px; max-width: 62ch; }
+.strip-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 22px 0 10px; }
+.strip-head h3 { font-family: var(--display); font-size: 20px; margin: 0; }
+.nav { display: flex; gap: 8px; }
+.nav button { width: 40px; height: 40px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); font-size: 18px; cursor: pointer; border-radius: 4px; }
+.nav button:hover { border-color: var(--leaf); }
+:focus-visible { outline: 3px solid var(--yolk); outline-offset: 2px; }
+.scroller { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
+.tile { flex: 0 0 min(280px, 78%); min-width: 0; scroll-snap-align: start; margin: 0; background: var(--card); border: 1px solid var(--rule); }
+.frame { position: relative; aspect-ratio: 4 / 3; background: var(--rule); display: grid; place-items: center; overflow: hidden; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame .ph { color: var(--muted); font-size: 15px; padding: 12px; text-align: center; }
+.tile figcaption { padding: 10px 12px 12px; font-weight: 600; }
+.tile figcaption small { display: block; font-weight: 400; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+.col { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; }
+.col h3 { font-family: var(--display); font-size: 19px; margin: 0 0 6px; color: var(--leaf); }
+.col p { margin: 0; }
+.records { margin: 14px 0 0; padding-left: 20px; max-width: 62ch; }
+footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mark">HukuHub</div>
+    <h1>Eggs and chicken from Houghton Park</h1>
+    <p class="lead">A small poultry enterprise in Houghton Park, Harare. It sells affordable eggs and chicken to local households, creates paid work, and teaches neighbours to keep their own flocks. This page follows the birds as they grow.</p>
+    <ul class="stats" aria-label="The flock today">
+      <li><b>100</b><span>broilers</span></li>
+      <li><b>200</b><span>layers</span></li>
+      <li><b>Houghton Park</b><span>Harare, Zimbabwe</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="flock-h">
+    <h2 id="flock-h">Follow the flock</h2>
+    <p class="sub">Photos are added as each stage is reached. Swipe, or use the arrows, to move along each row.</p>
+
+    <div class="strip-head"><h3>Broilers, from chick to market</h3>
+      <div class="nav"><button type="button" data-dir="-1" data-target="broilers" aria-label="Previous broiler photo">&larr;</button><button type="button" data-dir="1" data-target="broilers" aria-label="Next broiler photo">&rarr;</button></div></div>
+    <div class="scroller" id="broilers" tabindex="0" aria-label="Broiler photos"></div>
+
+    <div class="strip-head"><h3>Layers and eggs</h3>
+      <div class="nav"><button type="button" data-dir="-1" data-target="layers" aria-label="Previous layer photo">&larr;</button><button type="button" data-dir="1" data-target="layers" aria-label="Next layer photo">&rarr;</button></div></div>
+    <div class="scroller" id="layers" tabindex="0" aria-label="Layer photos"></div>
+  </section>
+
+  <section aria-labelledby="do-h">
+    <h2 id="do-h">What HukuHub does</h2>
+    <div class="cols">
+      <div class="col"><h3>Sells protein</h3><p>Eggs by the tray, half tray or single egg, and chicken, so a household with little cash can still buy.</p></div>
+      <div class="col"><h3>Pays local people</h3><p>Part-time work for young people from the neighbourhood, paid from sales.</p></div>
+      <div class="col"><h3>Teaches the skill</h3><p>Workshops on housing, brooding, feeding, vaccination and record-keeping, practised on the live flock.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-h">
+    <h2 id="rec-h">Records kept for every batch</h2>
+    <ul class="records">
+      <li>Chicks received and date</li>
+      <li>Deaths each week</li>
+      <li>Feed used</li>
+      <li>Eggs collected each day (layers)</li>
+      <li>Birds and eggs sold, and income</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">HukuHub, Houghton Park, Harare, Zimbabwe. Founded by Aisha Chihuri.</div>
+</footer>
+
+<script>
+var BROILERS = [
+  ["broilers-day-1.jpg", "Day-old chicks", "Arrival and brooding"],
+  ["broilers-week-1.jpg", "Week 1", "Heat, clean water, starter feed"],
+  ["broilers-week-2.jpg", "Week 2", "Vaccination and first feather growth"],
+  ["broilers-week-4.jpg", "Week 4", "Grower feed"],
+  ["broilers-week-6.jpg", "Week 6", "Ready for sale"]
+];
+var LAYERS = [
+  ["layers-flock.jpg", "The layer flock", "Part of the 200-bird flock"],
+  ["layers-feeding.jpg", "Feeding time", "Hens around the feeder"],
+  ["layers-housing.jpg", "Inside the layer house", "Hanging feeder, dry litter floor"],
+  ["layers-water.jpg", "Feed and water points", "Feeders and drinkers on the floor"],
+  ["layers-egg-collection.jpg", "Egg collection", "Collected daily"],
+  ["layers-eggs-trays.jpg", "Eggs ready for sale", "Sold by tray, half tray or single"]
+];
+function build(id, items) {
+  var box = document.getElementById(id);
+  items.forEach(function (it) {
+    var fig = document.createElement("figure");
+    fig.className = "tile";
+    var frame = document.createElement("div");
+    frame.className = "frame";
+    var ph = document.createElement("div");
+    ph.className = "ph";
+    ph.textContent = "Photo coming soon";
+    frame.appendChild(ph);
+    var img = new Image();
+    img.alt = it[1] + ". " + it[2];
+    img.loading = "lazy";
+    img.onload = function () { ph.style.display = "none"; frame.appendChild(img); };
+    img.src = "photos/" + it[0];
+    var cap = document.createElement("figcaption");
+    cap.textContent = it[1];
+    var s = document.createElement("small");
+    s.textContent = it[2];
+    cap.appendChild(s);
+    fig.appendChild(frame);
+    fig.appendChild(cap);
+    box.appendChild(fig);
+  });
+}
+build("broilers", BROILERS);
+build("layers", LAYERS);
+function step(id, dir) {
+  var el = document.getElementById(id);
+  var w = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width + 14 : 280;
+  el.scrollBy({ left: dir * w, behavior: "smooth" });
+}
+document.querySelectorAll(".nav button").forEach(function (b) {
+  b.addEventListener("click", function () { step(b.dataset.target, Number(b.dataset.dir)); });
+});
+document.querySelectorAll(".scroller").forEach(function (s) {
+  s.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(s.id, 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(s.id, -1); }
+  });
+});
+</script>
+</body>
+</html>
