@@ -61,6 +61,11 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
 .frame .ph { color: var(--muted); font-size: 15px; padding: 12px; text-align: center; }
 .tile figcaption { padding: 10px 12px 12px; font-weight: 600; }
 .tile figcaption small { display: block; font-weight: 400; color: var(--muted); }
+.videos { display: flex; flex-wrap: wrap; gap: 14px; }
+.vid { flex: 0 1 260px; min-width: 0; margin: 0; background: var(--card); border: 1px solid var(--rule); }
+.vid video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+.vid figcaption { padding: 10px 12px 12px; font-weight: 600; }
+.vid figcaption small { display: block; font-weight: 400; color: var(--muted); }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
 .col { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; }
 .col h3 { font-family: var(--display); font-size: 19px; margin: 0 0 6px; color: var(--leaf); }
@@ -96,6 +101,18 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
     <div class="strip-head"><h3>Layers and eggs</h3>
       <div class="nav"><button type="button" data-dir="-1" data-target="layers" aria-label="Previous layer photo">&larr;</button><button type="button" data-dir="1" data-target="layers" aria-label="Next layer photo">&rarr;</button></div></div>
     <div class="scroller" id="layers" tabindex="0" aria-label="Layer photos"></div>
+
+    <div class="strip-head"><h3>Layer videos</h3></div>
+    <div class="videos">
+      <figure class="vid">
+        <video controls preload="metadata" playsinline poster="videos/layers-video-1.jpg" src="videos/layers-video-1.mp4"></video>
+        <figcaption>Walk through the layer house<small>25 seconds</small></figcaption>
+      </figure>
+      <figure class="vid">
+        <video controls preload="metadata" playsinline poster="videos/layers-video-2.jpg" src="videos/layers-video-2.mp4"></video>
+        <figcaption>Hens at the drinkers<small>8 seconds</small></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section aria-labelledby="do-h">
