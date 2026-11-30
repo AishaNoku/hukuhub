@@ -58,18 +58,18 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
 .tile { flex: 0 0 min(280px, 78%); min-width: 0; scroll-snap-align: start; margin: 0; background: var(--card); border: 1px solid var(--rule); }
 .frame { position: relative; aspect-ratio: 4 / 3; background: var(--rule); display: grid; place-items: center; overflow: hidden; }
 .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.frame .ph { color: var(--muted); font-size: 15px; padding: 12px; text-align: center; }
 .tile figcaption { padding: 10px 12px 12px; font-weight: 600; }
 .tile figcaption small { display: block; font-weight: 400; color: var(--muted); }
 .videos { display: flex; flex-wrap: wrap; gap: 14px; }
 .vid { flex: 0 1 260px; min-width: 0; margin: 0; background: var(--card); border: 1px solid var(--rule); }
-.vid video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; }
+.vid video { display: block; width: 100%; aspect-ratio: var(--ar, 9 / 16); background: #000; object-fit: contain; }
 .vid figcaption { padding: 10px 12px 12px; font-weight: 600; }
 .vid figcaption small { display: block; font-weight: 400; color: var(--muted); }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
 .col { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; }
 .col h3 { font-family: var(--display); font-size: 19px; margin: 0 0 6px; color: var(--leaf); }
 .col p { margin: 0; }
+.tile[hidden] { display: none; }
 .records { margin: 14px 0 0; padding-left: 20px; max-width: 62ch; }
 footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -92,7 +92,7 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
 <main class="wrap">
   <section aria-labelledby="flock-h">
     <h2 id="flock-h">Follow the flock</h2>
-    <p class="sub">Photos are added as each stage is reached. Swipe, or use the arrows, to move along each row.</p>
+    <p class="sub">Swipe, or use the arrows, to move along each row.</p>
 
     <div class="strip-head"><h3>Broilers, from chick to market</h3>
       <div class="nav"><button type="button" data-dir="-1" data-target="broilers" aria-label="Previous broiler photo">&larr;</button><button type="button" data-dir="1" data-target="broilers" aria-label="Next broiler photo">&rarr;</button></div></div>
@@ -101,6 +101,26 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
     <div class="strip-head"><h3>Layers and eggs</h3>
       <div class="nav"><button type="button" data-dir="-1" data-target="layers" aria-label="Previous layer photo">&larr;</button><button type="button" data-dir="1" data-target="layers" aria-label="Next layer photo">&rarr;</button></div></div>
     <div class="scroller" id="layers" tabindex="0" aria-label="Layer photos"></div>
+
+    <div class="strip-head"><h3>Turkeys</h3>
+      <div class="nav"><button type="button" data-dir="-1" data-target="turkeys" aria-label="Previous turkey photo">&larr;</button><button type="button" data-dir="1" data-target="turkeys" aria-label="Next turkey photo">&rarr;</button></div></div>
+    <div class="scroller" id="turkeys" tabindex="0" aria-label="Turkey photos"></div>
+
+    <div class="strip-head"><h3>Broiler videos</h3></div>
+    <div class="videos">
+      <figure class="vid" style="--ar: 368 / 496">
+        <video controls preload="metadata" playsinline src="videos/brooder.mp4#t=0.1"></video>
+        <figcaption>The brooder<small>7 seconds</small></figcaption>
+      </figure>
+      <figure class="vid" style="--ar: 368 / 496">
+        <video controls preload="metadata" playsinline src="videos/broiler_2weeks.mp4#t=0.1"></video>
+        <figcaption>Broilers at 2 weeks<small>11 seconds</small></figcaption>
+      </figure>
+      <figure class="vid" style="--ar: 368 / 496">
+        <video controls preload="metadata" playsinline src="videos/broiler_4weeks.mp4#t=0.1"></video>
+        <figcaption>Broilers at 4 weeks<small>19 seconds</small></figcaption>
+      </figure>
+    </div>
 
     <div class="strip-head"><h3>Layer videos</h3></div>
     <div class="videos">
@@ -125,6 +145,18 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
       <div class="col"><h3>Sells protein</h3><p>Eggs by the tray, half tray or single egg, and chicken, so a household with little cash can still buy.</p></div>
       <div class="col"><h3>Pays local people</h3><p>Part-time work for young people from the neighbourhood, paid from sales.</p></div>
       <div class="col"><h3>Teaches the skill</h3><p>Workshops on housing, brooding, feeding, vaccination and record-keeping, practised on the live flock.</p></div>
+      <div class="col"><h3>Reuses waste</h3><p>Wheat hay and recycled wood shavings for bedding, then composted litter for neighbourhood kitchen gardens.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bed-h">
+    <h2 id="bed-h">Bedding and manure</h2>
+    <p class="sub">Birds are kept on dry litter. Wheat hay works as bedding, and wood shavings can be recycled from carpentry workshops. Used litter is composted and offered to kitchen gardens.</p>
+    <div class="videos">
+      <figure class="vid" style="--ar: 368 / 496">
+        <video controls preload="metadata" playsinline src="videos/wheatHay.mp4#t=0.1"></video>
+        <figcaption>Wheat hay for litter and compost<small>10 seconds</small></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -146,11 +178,12 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
 
 <script>
 var BROILERS = [
-  ["broilers-day-1.jpg", "Day-old chicks", "Arrival and brooding"],
-  ["broilers-week-1.jpg", "Week 1", "Heat, clean water, starter feed"],
-  ["broilers-week-2.jpg", "Week 2", "Vaccination and first feather growth"],
-  ["broilers-week-4.jpg", "Week 4", "Grower feed"],
-  ["broilers-week-6.jpg", "Week 6", "Ready for sale"]
+  ["broiler2weeks.jpg", "Week 2", "Feeders and drinkers on straw litter"],
+  ["broiler4weeks.jpg", "Week 4", "Feeding on straw litter"]
+];
+var TURKEYS = [
+  ["turkeys.jpg", "Turkeys in the run", "Hanging feeders and a brick house behind"],
+  ["turkey2.jpg", "Turkeys in the house", "Feeder and drinker inside"]
 ];
 var LAYERS = [
   ["layers-flock.jpg", "The layer flock", "Part of the 200-bird flock"],
@@ -165,15 +198,12 @@ function build(id, items) {
   items.forEach(function (it) {
     var fig = document.createElement("figure");
     fig.className = "tile";
+    fig.hidden = true;
     var frame = document.createElement("div");
     frame.className = "frame";
-    var ph = document.createElement("div");
-    ph.className = "ph";
-    ph.textContent = "Photo coming soon";
-    frame.appendChild(ph);
     var img = new Image();
     img.alt = it[1] + ". " + it[2];
-    img.onload = function () { ph.style.display = "none"; frame.appendChild(img); };
+    img.onload = function () { frame.appendChild(img); fig.hidden = false; };
     img.src = "photos/" + it[0];
     var cap = document.createElement("figcaption");
     cap.textContent = it[1];
@@ -187,6 +217,7 @@ function build(id, items) {
 }
 build("broilers", BROILERS);
 build("layers", LAYERS);
+build("turkeys", TURKEYS);
 function step(id, dir) {
   var el = document.getElementById(id);
   var w = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width + 14 : 280;
