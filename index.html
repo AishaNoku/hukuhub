@@ -70,6 +70,12 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
 .col h3 { font-family: var(--display); font-size: 19px; margin: 0 0 6px; color: var(--leaf); }
 .col p { margin: 0; }
 .tile[hidden] { display: none; }
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 14px; align-items: start; }
+.doc { background: var(--card); border: 1px solid var(--rule); padding: 16px 18px; }
+.doc h3 { font-family: var(--display); font-size: 19px; margin: 0 0 6px; color: var(--leaf); }
+.doc p { margin: 0 0 10px; }
+.doc img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.now { margin: 10px 0 0; padding-left: 20px; }
 .records { margin: 14px 0 0; padding-left: 20px; max-width: 62ch; }
 footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -102,9 +108,6 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
       <div class="nav"><button type="button" data-dir="-1" data-target="layers" aria-label="Previous layer photo">&larr;</button><button type="button" data-dir="1" data-target="layers" aria-label="Next layer photo">&rarr;</button></div></div>
     <div class="scroller" id="layers" tabindex="0" aria-label="Layer photos"></div>
 
-    <div class="strip-head"><h3>Turkeys</h3>
-      <div class="nav"><button type="button" data-dir="-1" data-target="turkeys" aria-label="Previous turkey photo">&larr;</button><button type="button" data-dir="1" data-target="turkeys" aria-label="Next turkey photo">&rarr;</button></div></div>
-    <div class="scroller" id="turkeys" tabindex="0" aria-label="Turkey photos"></div>
 
     <div class="strip-head"><h3>Broiler videos</h3></div>
     <div class="videos">
@@ -136,6 +139,32 @@ footer { margin-top: 44px; padding: 22px 0 40px; border-top: 1px solid var(--rul
         <video controls preload="metadata" playsinline poster="videos/point-of-lay.jpg" src="videos/point_of_lay.mp4"></video>
         <figcaption>Point of lay for 6 month old hens <small>19 seconds</small></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="care-h">
+    <h2 id="care-h">Feeding, vaccination and where we are now</h2>
+    <p class="sub">The layer flock follows a written vaccination schedule and Fivet's feeding guideline.</p>
+    <div class="docs">
+      <div class="doc">
+        <h3>Fivet feeding guideline</h3>
+        <p>Pullet starter, grower and developer feed while the hens are growing. From week 18 laying feed, about 95 to 120 g per bird per day.</p>
+        <p><a href="documents/fivet.pdf">Open the Fivet guideline (PDF)</a></p>
+      </div>
+      <div class="doc">
+        <h3>Layer vaccination schedule</h3>
+        <p>Vaccines by age, with supplier prices and the cost of what remains. Select the picture to open it full size.</p>
+        <a href="photos/vaccinationSchedule.jpeg"><img src="photos/vaccinationSchedule.jpeg" alt="Layers vaccination schedule with supplier prices and the remaining cost of vaccinations" loading="lazy"></a>
+      </div>
+      <div class="doc">
+        <h3>Where we are now</h3>
+        <ul class="now">
+          <li>Broilers: about 100 in the current batch.</li>
+          <li>Layers: 200 birds in rearing. Point of lay is week 24, expected in January 2027.</li>
+          <li>Newcastle/IB is repeated every 6 weeks, and deworming every 8 weeks in production.</li>
+          <li>Remaining vaccines and supplies up to point of lay are budgeted at about US$340.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -181,10 +210,6 @@ var BROILERS = [
   ["broiler2weeks.jpg", "Week 2", "Feeders and drinkers on straw litter"],
   ["broiler4weeks.jpg", "Week 4", "Feeding on straw litter"]
 ];
-var TURKEYS = [
-  ["turkeys.jpg", "Turkeys in the run", "Hanging feeders and a brick house behind"],
-  ["turkey2.jpg", "Turkeys in the house", "Feeder and drinker inside"]
-];
 var LAYERS = [
   ["layers-flock.jpg", "The layer flock", "Part of the 200-bird flock"],
   ["layers-feeding.jpg", "Feeding time", "Hens around the feeder"],
@@ -217,7 +242,6 @@ function build(id, items) {
 }
 build("broilers", BROILERS);
 build("layers", LAYERS);
-build("turkeys", TURKEYS);
 function step(id, dir) {
   var el = document.getElementById(id);
   var w = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width + 14 : 280;
@@ -235,3 +259,5 @@ document.querySelectorAll(".scroller").forEach(function (s) {
 </script>
 </body>
 </html>
+
+
